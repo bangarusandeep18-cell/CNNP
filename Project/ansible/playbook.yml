@@ -1,0 +1,12 @@
+- name: Reconcile live campus state
+  hosts: localhost
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Compare and reconcile each managed attribute
+      ansible.builtin.command: "python3 -m network.deploy {{ item }}"
+      args:
+        chdir: /lab
+      loop: [switch, routing, firewall]
+      register: operation
+      changed_when: operation.stdout == 'changed'

@@ -1,0 +1,100 @@
+login admin
+PAGE Dashboard
+started baseline
+ok Check connectivity baseline {"lease": "10.44.0.143 10.44.0.129 10.44.0.226\n", "dns": "198.18.0.2", "remote": true, "ipv6": true, "arp": "10.44.0.1 dev e
+PAGE Network topology
+nodes 14
+PAGE Network automation
+started backup
+ok Save backup backup {"qos": false, "rate": 8, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+PAGE Fault tolerance
+started fail
+ok Disable primary fail {"before": "primary", "after": "backup", "seconds": 0.085, "under_5s": true, "loss": "\n2 packets transmitted, 1 received, +1
+started recover
+ok Restore primary recover {"before": "backup", "after": "primary", "seconds": 10.084, "under_5s": false, "loss": "\n179 packets transmitted, 179 receiv
+started disconnect
+ok Disconnect WAN disconnect {"before": "primary", "after": "backup", "seconds": 0.127, "under_5s": true, "loss": "\n3 packets transmitted, 2 received, +1
+started connect
+ok Reconnect WAN connect {"before": "backup", "after": "primary", "seconds": 6.23, "under_5s": false, "loss": "\n110 packets transmitted, 110 received
+started wrong_vlan
+ok Misassign HR wrong_vlan {"findings": [{"problem": "HR gateway unreachable", "hypothesis": "wrong VLAN", "test": "ovs port or bridge", "evidence": "30
+started fix_vlan
+ok Restore HR fix_vlan {"findings": [], "remote": true, "dns": "198.18.0.2"}
+started dns_down
+ok Disable server link dns_down {"findings": [{"problem": "name resolution failed", "hypothesis": "server link down", "test": "dig A", "evidence": "lo       
+started dns_up
+ok Restore server link dns_up {"findings": [], "remote": true, "dns": "198.18.0.2"}
+started loss
+ok Inject loss loss {"findings": [{"problem": "impaired replies", "hypothesis": "netem active", "test": "tc qdisc", "evidence": "qdisc noqueue 0:
+started clear_loss
+ok Clear loss clear_loss {"findings": [], "remote": true, "dns": "198.18.0.2"}
+started wrong_vlan
+ok Misassign HR wrong_vlan {"findings": [{"problem": "HR gateway unreachable", "hypothesis": "wrong VLAN", "test": "ovs port or bridge", "evidence": "30
+started diagnose
+ok Diagnose & repair diagnose {"findings": [{"problem": "HR gateway unreachable", "hypothesis": "wrong VLAN", "test": "ovs port or bridge", "evidence": "30
+PAGE Traffic optimization
+started configure
+ok Deploy configure {"qos": false, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started configure
+ok Video first configure {"qos": false, "rate": 9, "priority": "video", "policy": "standard", "cost": 10, "vlan": 10}
+started configure
+ok Voice first configure {"qos": false, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started configure
+ok Disable QoS configure {"qos": false, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started traffic
+ok Start 12s load traffic {"cancelled": true}
+started traffic
+ok Start 12s load traffic {"config": {"qos": false, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}, "p50": 198.0, "p95":
+started configure
+ok Enable QoS configure {"qos": true, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started traffic
+ok Start 12s load traffic {"config": {"qos": true, "rate": 9, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}, "p50": 0.119, "p95": 
+started multicast
+ok Test multicast multicast "22:\teth0\n\tlink  33:33:00:00:00:01\n\tlink  01:00:5e:00:00:01\n\tlink  33:33:ff:05:11:fb\n\tlink  33:33:ff:00:00:02\n\tlin
+PAGE Network automation
+started configure
+ok Deploy configure {"qos": true, "rate": 9, "priority": "voice", "policy": "standard", "cost": 16, "vlan": 30}
+started restore
+ok Restore backup restore {"qos": false, "rate": 8, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started ansible
+ok Run Ansible ansible "PLAY [Reconcile live campus state] *********************************************\n\nTASK [Compare and reconcile each managed
+PAGE Security
+started configure
+ok Strict policy configure {"qos": false, "rate": 8, "priority": "voice", "policy": "strict", "cost": 10, "vlan": 10}
+started security
+ok Test isolation security {"IT_to_finance": true, "HR_gateway": true, "HR_denied": true, "HR_to_IT": false, "expected_HR_to_IT": false}
+started configure
+ok Standard policy configure {"qos": false, "rate": 8, "priority": "voice", "policy": "standard", "cost": 10, "vlan": 10}
+started security
+ok Test isolation security {"IT_to_finance": true, "HR_gateway": true, "HR_denied": true, "HR_to_IT": true, "expected_HR_to_IT": true}
+PAGE Programming lab
+started transfer
+ok TCP file round trip transfer {"result": "1048576 bytes sent and returned", "sha256": "25e5bce538ed36cccf857f3467fda3dfb359325f67c785af70ac6b408f4de0c0", "
+started sockets
+ok Test UDP, HTTP, TLS & DNS sockets {"HTTP": "NetGuard", "DNS": "198.18.0.2", "TLS": "Can't use SSL_get_servername\nCONNECTION ESTABLISHED\nProtocol version: TLS
+started transport
+ok Run TCP model transport {"payload": "ABCDEFG", "seq_next": [[3, 0], [3, 0], [0, 6], [6, 7]], "raw_RTO_ms": [270.0, 258.75, 226.78, 233.4], "cwnd_MSS"
+PAGE Network analytics
+started capture
+ok Capture at 3 points capture {"it.pcap": "1798525448.354510000\t52:2b:0a:05:11:fb\t64\t1500\t1514\t1\n1798525448.354584000\tee:2e:78:43:7a:e5\t61\t1500\t1
+download Metrics CSV 15424
+download gw.pcap 13404
+download it.pcap 13404
+download remote.pcap 13404
+started theory
+ok Calculate theory {"Shannon_bps": 120043128.8800396, "Nyquist_bps": 80000000.0, "received_dBm": -65, "CRC32": "0xcbf43926", "flipped": "0xdc8f2
+PAGE Course outcomes
+PAGE System logs
+download Download audit CSV 51374
+login viewer
+PAGE Dashboard
+PAGE Network topology
+PAGE Fault tolerance
+PAGE Traffic optimization
+PAGE Network automation
+PAGE Security
+PAGE Programming lab
+PAGE Network analytics
+PAGE Course outcomes
+PAGE System logs
+unique buttons 34 errors []

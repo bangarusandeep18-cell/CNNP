@@ -1,0 +1,12 @@
+flush ruleset
+table inet campus {
+ chain forward {
+  type filter hook forward priority filter; policy accept;
+  ct state invalid counter drop
+  ct state established,related counter accept
+  iifname "v10" oifname "v30" counter drop
+  iifname { "v10", "v30" } oifname "v99" counter drop
+  EXTRA
+  counter accept
+ }
+}

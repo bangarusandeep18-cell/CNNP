@@ -1,0 +1,56 @@
+PASS baseline {'lease': '10.44.0.146 10.44.0.129 10.44.0.226\n', 'dns': '198.18.0.2', 'remote': True, 'ipv6': True, 'arp': '10.44.0.1 dev eth0 lladdr ca:1e:d4:b4:f5:8f REACHABLE \nfd44:20::1 dev eth0 lladdr ca:1e:d4:b4:f5:8f router REACHABLE', 'ospf': 'Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n10.255.0.3        1 Full/-          10.306s            3.974s 10.45.0.6       alt:10.45.0.5                        0     0     0\n10.255.0.2        1 Full/-          10.306s        
+PASS security {'IT_to_finance': True, 'HR_gateway': True, 'HR_denied': True}
+PASS sockets {'HTTP': 'NetGuard', 'DNS': '198.18.0.2', 'TLS': "Can't use SSL_get_servername\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN = app.campus.test\nHash used: SHA256\nSignature type: RSA-PSS\nVerification: OK\nVerified peername: app.campus.test\nServer Temp Key: X25519, 253 bits\nDONE\n", 'wrong_name': "Can't use SSL_get_servername\ndepth=0 CN = app.campus.test\nverify error:num=62:hostname mismatch\n4087F7ADA4770000:error:0A000086:SSL routines:tls_post_process_server_certificate:certi
+PASS transfer {'result': '1048576 bytes sent and returned', 'sha256': 'e40d5c370286b399bd0ee29d20bba221bec7cb2d21074b1f81b7f14cb966c950', 'tc': 'qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc netem 8005: dev eth0 root refcnt 13 limit 1000 delay 8ms loss 0.5%\n Sent 1108916 bytes 914 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0'}
+tcpdump: listening on v20, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+tcpdump: tcpdump: listening on eth0listening on eth0, link-type EN10MB (Ethernet), link-type EN10MB (Ethernet), snapshot length 262144 bytes
+, snapshot length 262144 bytes
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+8 packets captured
+8 packets received by filter
+0 packets dropped by kernel
+PASS capture {'it.pcap': '1798524636.758543000\t62:37:dc:08:87:47\t64\t1500\t1514\t1\n1798524636.758736000\tca:1e:d4:b4:f5:8f\t61\t1500\t1514\t1\n1798524636.916655000\t62:37:dc:08:87:47\t64\t1500\t1514\t2\n1798524636.916812000\tca:1e:d4:b4:f5:8f\t61\t1500\t1514\t2\n1798524637.073301000\t62:37:dc:08:87:47\t64\t1500\t1514\t3\n1798524637.073400000\tca:1e:d4:b4:f5:8f\t61\t1500\t1514\t3\n1798524637.228563000\t62:37:dc:08:87:47\t64\t1500\t1514\t4\n1798524637.228666000\tca:1e:d4:b4:f5:8f\t61\t1500\t1514\t4', 'gw.pcap': '1798524636.758586000\t62:37:dc:08:87:47\t64\
+PASS multicast 21:	eth0
+	link  33:33:00:00:00:01
+	link  01:00:5e:00:00:01
+	link  33:33:ff:08:87:47
+	link  33:33:ff:00:00:02
+	link  01:00:5e:2c:01:01
+	inet  239.44.1.1
+	inet  224.0.0.1
+	inet6 ff02::1:ff00:2
+	inet6 ff02::1:ff08:8747
+	inet6 ff02::1
+	inet6 ff01::1
+
+(b'campus stream', ('10.44.0.1', 52757))
+{'before': 'primary', 'after': 'backup', 'seconds': 0.087, 'under_5s': True, 'loss': '\n2 packets transmitted, 1 received, +1 errors, 50% packet loss, time 54ms\nrtt min/avg/max/mdev = 0.378/0.378/0.378/0.000 ms\n', 'verification': 'PING 198.18.0.2 (198.18.0.2) 56(84) bytes of data.\n64 bytes from 198.18.0.2: icmp_seq=1 ttl=61 time=0.329 ms\n64 bytes from 198.18.0.2: icmp_seq=2 ttl=61 time=0.398 ms\n64 bytes from 198.18.0.2: icmp_seq=3 ttl=61 time=0.245 ms\n64 bytes from 198.18.0.2: icmp_seq=4 ttl=61 time=0.197 ms\n64 bytes from 198.18.0.2: icmp_seq=5 ttl=61 time=0.236 ms\n64 bytes from 198.18.0.2: icmp_seq=6 ttl=61 time=0.246 ms\n\n--- 198.18.0.2 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 519ms\nrtt min/avg/max/mdev = 0.197/0.275/0.398/0.067 ms', 'route': '198.18.0.2 via 10.45.0.6 dev alt src 10.45.0.5 uid 0 \n    cache'}
+{'before': 'backup', 'after': 'primary', 'seconds': 7.544, 'under_5s': False, 'loss': '\n133 packets transmitted, 133 received, 0% packet loss, time 7519ms\nrtt min/avg/max/mdev = 0.091/0.192/0.929/0.096 ms\n', 'verification': 'PING 198.18.0.2 (198.18.0.2) 56(84) bytes of data.\n64 bytes from 198.18.0.2: icmp_seq=1 ttl=61 time=0.238 ms\n64 bytes from 198.18.0.2: icmp_seq=2 ttl=61 time=0.238 ms\n64 bytes from 198.18.0.2: icmp_seq=3 ttl=61 time=0.126 ms\n64 bytes from 198.18.0.2: icmp_seq=4 ttl=61 time=0.138 ms\n64 bytes from 198.18.0.2: icmp_seq=5 ttl=61 time=0.127 ms\n64 bytes from 198.18.0.2: icmp_seq=6 ttl=61 time=0.195 ms\n\n--- 198.18.0.2 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 522ms\nrtt min/avg/max/mdev = 0.126/0.177/0.238/0.048 ms', 'route': '198.18.0.2 via 10.45.0.2 dev p src 10.45.0.1 uid 0 \n    cache'}
+PASS failover None
+PLAY [Reconcile live campus state] *********************************************
+
+TASK [Compare and reconcile each managed attribute] ****************************
+changed: [localhost] => (item=switch)
+ok: [localhost] => (item=routing)
+ok: [localhost] => (item=firewall)
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+PASS rollout {'qos': False, 'rate': 8, 'priority': 'voice', 'policy': 'standard', 'cost': 10, 'vlan': 10}
+qos False {'Mbps': 0.0784, 'jitter_ms': 21.102589114207277, 'loss_pct': 0, 'retransmits': None} {'Mbps': 2.1204, 'jitter_ms': 0.12858356571407575, 'loss_pct': 0, 'retransmits': None} {'Mbps': 5.4919, 'jitter_ms': None, 'loss_pct': None, 'retransmits': 0} 259.0
+qos True {'Mbps': 0.0787, 'jitter_ms': 0.06213479730202537, 'loss_pct': 0, 'retransmits': None} {'Mbps': 3.9368, 'jitter_ms': 0.06385638912265315, 'loss_pct': 0, 'retransmits': None} {'Mbps': 3.6884, 'jitter_ms': None, 'loss_pct': None, 'retransmits': 0} 0.262
+PASS compare None
+Failed: []
+{'before': 'primary', 'after': 'backup', 'seconds': 0.13, 'under_5s': True, 'loss': '\n3 packets transmitted, 2 received, +1 errors, 33.3333% packet loss, time 115ms\nrtt min/avg/max/mdev = 0.093/0.135/0.177/0.042 ms\n', 'verification': 'PING 198.18.0.2 (198.18.0.2) 56(84) bytes of data.\n64 bytes from 198.18.0.2: icmp_seq=1 ttl=61 time=0.203 ms\n64 bytes from 198.18.0.2: icmp_seq=2 ttl=61 time=0.150 ms\n64 bytes from 198.18.0.2: icmp_seq=3 ttl=61 time=0.111 ms\n64 bytes from 198.18.0.2: icmp_seq=4 ttl=61 time=0.147 ms\n64 bytes from 198.18.0.2: icmp_seq=5 ttl=61 time=0.107 ms\n64 bytes from 198.18.0.2: icmp_seq=6 ttl=61 time=0.109 ms\n\n--- 198.18.0.2 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 526ms\nrtt min/avg/max/mdev = 0.107/0.137/0.203/0.034 ms', 'route': '198.18.0.2 via 10.45.0.6 dev alt src 10.45.0.5 uid 0 \n    cache'}
+{'before': 'backup', 'after': 'primary', 'seconds': 14.767, 'under_5s': False, 'loss': '\n262 packets transmitted, 262 received, 0% packet loss, time 14733ms\nrtt min/avg/max/mdev = 0.094/0.188/0.893/0.087 ms\n', 'verification': 'PING 198.18.0.2 (198.18.0.2) 56(84) bytes of data.\n64 bytes from 198.18.0.2: icmp_seq=1 ttl=61 time=0.196 ms\n64 bytes from 198.18.0.2: icmp_seq=2 ttl=61 time=0.276 ms\n64 bytes from 198.18.0.2: icmp_seq=3 ttl=61 time=0.193 ms\n64 bytes from 198.18.0.2: icmp_seq=4 ttl=61 time=0.227 ms\n64 bytes from 198.18.0.2: icmp_seq=5 ttl=61 time=0.188 ms\n64 bytes from 198.18.0.2: icmp_seq=6 ttl=61 time=0.179 ms\n\n--- 198.18.0.2 ping statistics ---\n6 packets transmitted, 6 received, 0% packet loss, time 518ms\nrtt min/avg/max/mdev = 0.179/0.209/0.276/0.033 ms', 'route': '198.18.0.2 via 10.45.0.2 dev p src 10.45.0.1 uid 0 \n    cache'}
+{'findings': [{'problem': 'name resolution failed', 'hypothesis': 'server link down', 'test': 'dig A', 'evidence': 'lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> \neth0@if26        DOWN           8e:a6:7a:3f:59:5a <BROADCAST,MULTICAST>', 'fix': 'dns_up'}], 'remote': True, 'dns': ';; communications error to 10.44.0.226#53: timed out\n;; no servers could be reached'}
+{'findings': [{'problem': 'name resolution failed', 'hypothesis': 'server link down', 'test': 'dig A', 'evidence': 'lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> \neth0@if26        DOWN           8e:a6:7a:3f:59:5a <BROADCAST,MULTICAST>', 'fix': 'dns_up', 'verified': True}], 'remote': True, 'dns': '198.18.0.2'}
+{'findings': [{'problem': 'HR gateway unreachable', 'hypothesis': 'wrong VLAN', 'test': 'ovs port or bridge', 'evidence': '30', 'fix': 'fix_vlan'}], 'remote': True, 'dns': '198.18.0.2'}
+{'findings': [{'problem': 'HR gateway unreachable', 'hypothesis': 'wrong VLAN', 'test': 'ovs port or bridge', 'evidence': '30', 'fix': 'fix_vlan', 'verified': True}], 'remote': True, 'dns': '198.18.0.2'}
+{'findings': [{'problem': 'impaired replies', 'hypothesis': 'netem active', 'test': 'tc qdisc', 'evidence': 'qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 800d: dev eth0 root refcnt 13 limit 1000 delay 30ms  5ms loss 12%', 'fix': 'clear_loss'}], 'remote': True, 'dns': '198.18.0.2'}
+{'findings': [{'problem': 'impaired replies', 'hypothesis': 'netem active', 'test': 'tc qdisc', 'evidence': 'qdisc noqueue 0: dev lo root refcnt 2 \nqdisc netem 800d: dev eth0 root refcnt 13 limit 1000 delay 30ms  5ms loss 12%', 'fix': 'clear_loss', 'verified': True}], 'remote': True, 'dns': '198.18.0.2'}

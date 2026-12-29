@@ -1,0 +1,20 @@
+name: netguard-enterprise
+services:
+  lab:
+    build: .
+    image: netguard-lab:local
+    init: true
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    security_opt: ["apparmor=unconfined", "systempaths=unconfined"]
+    ports: ["127.0.0.1:8080:8080"]
+    env_file: .env
+    volumes: ["records:/data"]
+    tmpfs: ["/run", "/tmp"]
+    healthcheck:
+      test: ["CMD","bash","scripts/health.sh"]
+      interval: 10s
+      retries: 4
+      timeout: 4s
+      start_period: 45s
+volumes:
+  records:

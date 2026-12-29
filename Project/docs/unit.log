@@ -1,0 +1,10 @@
+test_admin (tests.test_app.Checks.test_admin) ... ok
+test_analysis (tests.test_app.Checks.test_analysis) ... ok
+test_auth (tests.test_app.Checks.test_auth) ... ok
+test_model (tests.test_app.Checks.test_model) ... ok
+test_range (tests.test_app.Checks.test_range) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.208s
+
+OK
